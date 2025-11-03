@@ -34,18 +34,22 @@ public static class Program
 
 
         }
+        // i koden imellom forstår jeg ikke hvorfor den skriver ut digimon som ikke er champions
         var champions = digimons.Where(d => d.Stage == "Champion");
         foreach (var d in digimons)
         {
             Console.WriteLine(d.DigimonName + " - " + d.Stage);
         }
-
+        // i koden imellom forstår jeg ikke hvorfor den skriver ut digimon som ikke er champions
         var digimonFiltered = digimons
         .Where(digimons => digimons.Type == "Virus")
         .Where(digimons => digimons.Attribute == "Neutral")
-        .Select(digimons => )
+        .Select(digimons => new { DigimonName = digimons.DigimonName });
 
-
+        foreach (var digiVirus in digimonFiltered)
+        {
+            Console.WriteLine($"Dette er en digimon som har neutral attribut og Virus type:{digiVirus.DigimonName}");
+        }
 
     }
 
